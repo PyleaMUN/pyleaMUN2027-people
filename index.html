@@ -171,9 +171,13 @@ body{background:#f1ecdf;color:#001f3f}
     .staff-roster li { padding: 9px 0; border-bottom: 1px solid #001f3f0d; overflow-wrap: anywhere; }
     .staff-roster li:last-child { border-bottom: 0; }
     .staff-deputy { font-weight: 700; }
+    .modal-box .staff-joint-deputy { margin: 0 0 18px; color: var(--text-dark); }
     .staff-designation { color: #00666b; font-size: .9rem; font-weight: 600; }
     .staff-pending { color: var(--muted); font-style: italic; }
     .staff-roster .staff-note { margin: 9px 0 0; color: var(--muted); font-size: .85rem; }
+    .board-card { cursor: default; }
+    .board-card:hover { transform: none; box-shadow: 0 3px 12px #001f3f03; background: #faf6ec; border-color: #001f3f18; }
+    .board-members { list-style: none; padding: 0; margin: 0; color: var(--muted); font-size: .9rem; font-weight: 400; line-height: 1.65; }
   </style>
 </head>
 <body>
@@ -217,6 +221,12 @@ body{background:#f1ecdf;color:#001f3f}
 
 <div class="section">
       <h2>General Assembly Secretariat</h2>
+      <button class="role-btn" data-name="Alexandros Potolios" data-role="Secretary General" data-img="potolios.jpg" data-info="
+          <h4 style='color: var(--teal);'>Alexandros Potolios</h4>
+          <p><strong>Contact:</strong> potoliosalexandros@gmail.com</p>
+          <div id='collapsePotolios' class='collapse'><p>Alexandros Potolios is a 17-year-old student at Arsakeio High School of Thessaloniki and it is his greatest honor to serve as the Secretary-General of PyleaMUN. His journey into diplomacy and debate began in the 7th grade, when he first discovered his passion for international relations and public speaking. Since then, he has actively participated in numerous MUN conferences, both nationally and internationally, competed in debate tournaments, and engaged deeply within the European Youth Parliament (EYP) community. As Secretary-General, his vision is to cultivate an inspiring and intellectually stimulating conference environment.</p></div>
+          <button class='collapse-toggle' type='button' data-bs-toggle='collapse' data-bs-target='#collapsePotolios' aria-expanded='false'>[Show Bio]</button>">Secretary General</button>
+
       <button class="role-btn" data-name="Evangelos Papadopoulos" data-role="President of the GA" data-img="papdopoulos.png" data-info="
           <h4 style='color: var(--teal);'>Evangelos Papadopoulos</h4>
           <p><strong>Contact:</strong> vnglspapadopoulos@gmail.com</p>
@@ -225,20 +235,13 @@ body{background:#f1ecdf;color:#001f3f}
           </div>
           <button class='collapse-toggle' type='button' data-bs-toggle='collapse' data-bs-target='#collapseEvangelos' aria-expanded='false'>[Show Bio]</button>">President of the GA</button>
 
-      <button class="role-btn" data-name="Ioanna Zarogianni" data-role="Deputy President of the GA" data-img="zarogianni.jpg" data-info="
-          <h4 style='color: var(--teal);'>Ioanna Zarogianni</h4>
-          <p><strong>Contact:</strong> <a href='mailto:joannazarogianni@gmail.com'>joannazarogianni@gmail.com</a></p>
-          <p>My name is Ioanna Zarogianni, and I am an 11th-grade student at the 1st Model High School of Thessaloniki “Manolis Andronikos”. I am immensely honoured to serve as the Deputy President of the General Assembly at the 2nd PyleaMUN.</p>
-          <p>I would like to warmly welcome you all to this year's conference! Whether this is your first MUN experience or one of many, I hope you approach it with enthusiasm, curiosity and a willingness to learn.</p>
-          <p>Alongside the rest of the Executive Board, I am committed to ensuring a welcoming and intellectually stimulating environment in which every delegate feels respected and confident in expressing their ideas. I sincerely hope that PyleaMUN will be an unforgettable experience filled with meaningful discussions, new friendships and valuable memories.</p>">Deputy President of the GA</button>
+      <button class="role-btn" data-name="Nickolas Loukas" data-role="Under Secretary General of Logistics" data-img="Loukas.png" data-info="
+          <h4 style='color: var(--teal);'>Nickolas Loukas</h4>
+          <p><strong>Contact:</strong> NickolasLoukas.pyleamun@gmail.com</p>
+          <div id='collapseLoukas' class='collapse'><p>I'm Nickolas Loukas, a 17-year-old student passionate about organization, creativity, and teamwork. Having participated in several MUN conferences, I’ve learned how meaningful it is to combine structure with innovation.</p><p>As Under Secretary-General of Logistics, I’m dedicated to ensuring a smooth and efficient conference for every delegate. At the same time, my role as Artistic & Technical Director allows me to bring ideas to life through design, media, and technical coordination.</p><p>Each conference has taught me something new - not only about global issues, but also about myself. I truly believe MUN is one of the most valuable experiences of my life so far. As this conference has so much to offer me, I hope to give back with my enthusiasm, experience, and dedication.</p><p>Looking forward to an amazing session with all of you!</p></div>
+          <button class='collapse-toggle' type='button' data-bs-toggle='collapse' data-bs-target='#collapseLoukas' aria-expanded='false'>[Show Bio]</button>">Under Secretary General of Logistics</button>
 
-      <button class="role-btn" data-name="Alexandros Potolios" data-role="Secretary General" data-img="potolios.jpg" data-info="
-          <h4 style='color: var(--teal);'>Alexandros Potolios</h4>
-          <p><strong>Contact:</strong> potoliosalexandros@gmail.com</p>
-          <div id='collapsePotolios' class='collapse'><p>Alexandros Potolios is a 17-year-old student at Arsakeio High School of Thessaloniki and it is his greatest honor to serve as the Secretary-General of PyleaMUN. His journey into diplomacy and debate began in the 7th grade, when he first discovered his passion for international relations and public speaking. Since then, he has actively participated in numerous MUN conferences, both nationally and internationally, competed in debate tournaments, and engaged deeply within the European Youth Parliament (EYP) community. As Secretary-General, his vision is to cultivate an inspiring and intellectually stimulating conference environment.</p></div>
-          <button class='collapse-toggle' type='button' data-bs-toggle='collapse' data-bs-target='#collapsePotolios' aria-expanded='false'>[Show Bio]</button>">Secretary General</button>
-
-<button class="role-btn"
+      <button class="role-btn"
         data-name="Kyprianos Pikridas"
         data-role="Deputy Secretary General"
         data-img="pikridas.png"
@@ -270,25 +273,32 @@ body{background:#f1ecdf;color:#001f3f}
   Deputy Secretary General
 </button>
 
-      <button class="role-btn" data-name="Nickolas Loukas" data-role="Under Secretary General of Logistics" data-img="Loukas.png" data-info="
-          <h4 style='color: var(--teal);'>Nickolas Loukas</h4>
-          <p><strong>Contact:</strong> NickolasLoukas.pyleamun@gmail.com</p>
-          <div id='collapseLoukas' class='collapse'><p>I'm Nickolas Loukas, a 17-year-old student passionate about organization, creativity, and teamwork. Having participated in several MUN conferences, I’ve learned how meaningful it is to combine structure with innovation.</p><p>As Under Secretary-General of Logistics, I’m dedicated to ensuring a smooth and efficient conference for every delegate. At the same time, my role as Artistic & Technical Director allows me to bring ideas to life through design, media, and technical coordination.</p><p>Each conference has taught me something new - not only about global issues, but also about myself. I truly believe MUN is one of the most valuable experiences of my life so far. As this conference has so much to offer me, I hope to give back with my enthusiasm, experience, and dedication.</p><p>Looking forward to an amazing session with all of you!</p></div>
-          <button class='collapse-toggle' type='button' data-bs-toggle='collapse' data-bs-target='#collapseLoukas' aria-expanded='false'>[Show Bio]</button>">Under Secretary General of Logistics</button>
+      <button class="role-btn" data-name="Ioanna Zarogianni" data-role="Deputy President of the GA" data-img="zarogianni.jpg" data-info="
+          <h4 style='color: var(--teal);'>Ioanna Zarogianni</h4>
+          <p><strong>Contact:</strong> <a href='mailto:joannazarogianni@gmail.com'>joannazarogianni@gmail.com</a></p>
+          <p>My name is Ioanna Zarogianni, and I am an 11th-grade student at the 1st Model High School of Thessaloniki “Manolis Andronikos”. I am immensely honoured to serve as the Deputy President of the General Assembly at the 2nd PyleaMUN.</p>
+          <p>I would like to warmly welcome you all to this year's conference! Whether this is your first MUN experience or one of many, I hope you approach it with enthusiasm, curiosity and a willingness to learn.</p>
+          <p>Alongside the rest of the Executive Board, I am committed to ensuring a welcoming and intellectually stimulating environment in which every delegate feels respected and confident in expressing their ideas. I sincerely hope that PyleaMUN will be an unforgettable experience filled with meaningful discussions, new friendships and valuable memories.</p>">Deputy President of the GA</button>
     </div>
 
     <div class="section">
       <h2>Executive Team</h2>
 
-      <button class="role-btn" data-name="Eleni Proestou" data-role="Co-Head of Executives" data-img="proestou.jpg" data-info="
+      <button class="role-btn" data-name="Eleni Proestou" data-role="Head of Executives" data-img="proestou.jpg" data-info="
             <h4 style='color: var(--teal);'>Eleni Proestou</h4>
             <p><strong>Contact:</strong> To be announced</p>
             <div id='collapseExternal' class='collapse'><p>Hello, PyleaMUN family! I am Proestou Eleni, I’m a high school student who really enjoys working with people, taking initiative, and being part of a team. As Co-Head of Executives, I care a lot about communication, organization, and making sure everyone feels heard and supported. I believe that good leadership is not just about making decisions but also about listening, helping others, and working together towards the same goal. I’m really excited to take on this role and do my best to make the conference a great experience for everyone..</p></div>
             <button class='collapse-toggle' type='button' data-bs-toggle='collapse' data-bs-target='#collapseExternal' aria-expanded='false'>[Show Bio]</button>">Co-Head of Executives</button>
 
-      <button class="role-btn" data-name="To be announced" data-role="Co-Head of Executives" data-img="" data-info="<p>Biography and contact details to be announced.</p>">Co-Head of Executives</button>
+      <button class="role-btn" data-name="Paris Antoniadis" data-role="Deputy Head of Executives" data-img=" antoniadis.jpg"<p>My name is Paris Antoniadis, and I am an 11th-grade student at the 1st Model High School of Thessaloniki “Manolis Andronikos”. It is a privilege to serve as the Deputy Head of Executives at the 2nd PyleaMUN.
 
-      <button class="role-btn" data-name="To be announced" data-role="Financial Oversight" data-info="<h4 style='color: var(--teal);'>To be announced</h4><div id='collapseFin' class='collapse'><p>Bio to be announced.</p></div><button class='collapse-toggle' type='button' data-bs-toggle='collapse' data-bs-target='#collapseFin' aria-expanded='false'>[Show Bio]</button>">Financial Oversight Team</button>
+I am committed to fostering effective collaboration, maintaining clear communication and supporting the Executive Team in fulfilling its responsibilities. Through dedication, professionalism and teamwork, I aim to contribute to the smooth organisation of the conference and ensure a rewarding experience for all participants.</p>">Deputy Head of Executives</button>
+
+      <div class="role-btn board-card" data-name="Financial Oversight Board" data-role="Financial Oversight" data-board='["Anna Gianoudi","Manolis Proestos","Froso Tsorakidou","Chrysa Paplomata"]'>
+        <span class="card-kicker">Executive Team</span>
+        <span class="card-title">Financial Oversight Board</span>
+        <ul class="board-members"><li>Anna Gianoudi</li><li>Manolis Proestos</li><li>Froso Tsorakidou</li><li>Chrysa Paplomata</li></ul>
+      </div>
     </div>
 
     <div class="section">
@@ -313,38 +323,24 @@ body{background:#f1ecdf;color:#001f3f}
     </div>
 
     <div class="section">
-  <h2>Senior Student Advisors</h2>
-
-  <button class="role-btn"
-          data-name="To be announced"
-          data-role="Senior Student Advisor"
-          data-img=""
-          data-info="">
-    To be announced
-  </button>
-
-  <button class="role-btn"
-          data-name="To be announced"
-          data-role="Senior Student Advisor"
-          data-img=""
-          data-info="">
-    To be announced
-  </button>
-</div>
+      <h2>Senior Student Advisors</h2>
+      <!-- Add further advisor names to the data-advisors JSON array as they are confirmed. -->
+      <button class="role-btn" data-name="Teen Diplomatic Minds" data-role="Senior Student Advisors" data-advisors="[&quot;Thalis-Panagiotis Kalapothakos&quot;]" data-info="&lt;p&gt;Teen Diplomatic Minds is a student-led initiative at the University of Macedonia that introduces school students to diplomacy, international relations and Model United Nations through educational activities and simulations.&lt;/p&gt;&lt;p&gt;&lt;a href='https://www.uom.gr/teen-diplomatic-minds' target='_blank' rel='noopener noreferrer'&gt;Teen Diplomatic Minds — University of Macedonia ↗&lt;/a&gt;&lt;/p&gt;">Teen Diplomatic Minds</button>
+    </div>
 
     <div class="section">
-      <h2>Administrative Staff and Security</h2>
-      <button class="role-btn" data-name="Dimitrios Bitzes" data-role="Head of Administrative Staff" data-img="bitzes.jpg" data-info="
+      <h2>Administrative Personnel and Security</h2>
+      <button class="role-btn" data-name="Dimitrios Bitzes" data-role="Head of Administrative Personnel" data-img="bitzes.jpg" data-info="
         <h4 style='color: var(--teal);'>Dimitrios Bitzes</h4>
         <p><strong>Contact:</strong> To be announced</p>
         <div id='collapseHeadAdminStaff' class='collapse'>
           <p>Hello, my name is Dimitris Bitzes and next year I will be a first year high school student. I actively participate in international organization simulation activities. I was a member of the PyleaMUN 2026 organizing team, contributing to the smooth running of the conference. I have strong collaboration skills, a sense of responsibility and a great interest in international relations. I look forward to seeing you all!</p>
         </div>
         <button class='collapse-toggle' type='button' data-bs-toggle='collapse' data-bs-target='#collapseHeadAdminStaff' aria-expanded='false'>[Show Bio]</button>
-      ">Head of Administrative Staff</button>
+      ">Head of Administrative Personnel</button>
       <button class="role-btn" data-name="Stefanos Bourlivas" data-role="Head of Security" data-img="bourlivas.jpg" data-info="<h4 style='color: var(--teal);'>Stefanos Bourlivas</h4><p><strong>Contact:</strong> To be announced</p><div id='collapseDeputyAdminStaff' class='collapse'><p>My name is Stefanos, I am 16 years old and I am very thankful for being given the opportunity to be Head of Security. I am a friendly and responsible worker, I also am a really good team worker and I develop really good chemistry with other people. I do not get easily distracted and I know I will create a really positive environment for the Staff and Security Team.</p></div><button class='collapse-toggle' type='button' data-bs-toggle='collapse' data-bs-target='#collapseDeputyAdminStaff' aria-expanded='false'>[Show Bio]</button>">Head of Security</button>
-      <!-- Staff rosters: add names to either array in order. The first name is automatically designated Deputy. -->
-      <button class="role-btn" data-role="Committee Staff Members" data-staff="{&quot;administrative&quot;: [&quot;Maria Miggidou&quot;], &quot;security&quot;: []}">Committee Staff Members</button>
+      <!-- Staff rosters: the joint Deputy is listed separately above both staff lists. -->
+      <button class="role-btn" data-role="Committee Personnel" data-staff="{&quot;deputy&quot;: &quot;Maria Miggidou&quot;, &quot;administrative&quot;: [], &quot;security&quot;: []}">Committee Personnel</button>
     </div>
 
     <div class="section">
@@ -376,7 +372,7 @@ body{background:#f1ecdf;color:#001f3f}
   <footer class="team-footer"><div><strong>PyleaMUN 2027</strong><span>The Universal Right to Truth</span></div><a href="https://pyleamun.github.io/pyleaMUN2027/">Back to the conference ↗</a></footer>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const btns = document.querySelectorAll('.role-btn');
+      const btns = document.querySelectorAll('button.role-btn');
       const overlay = document.getElementById('modalOverlay');
       const gallery = document.getElementById('modalGallery');
       const single = document.getElementById('modalSingle');
@@ -426,24 +422,32 @@ body{background:#f1ecdf;color:#001f3f}
         title.textContent = title.textContent.replace('Administative', 'Administrative');
         const link = document.createElement('a');
         link.href = '#' + section.id;
-        link.textContent = title.textContent.replace('PyleaMUN ', '').replace('General Assembly Secretariat', 'Secretariat').replace('Administrative Staff and Security', 'Staff & Security');
+        link.textContent = title.textContent.replace('PyleaMUN ', '').replace('General Assembly Secretariat', 'Secretariat').replace('Administrative Personnel and Security', 'Personnel & Security');
         sectionNav.appendChild(link);
         const grid = document.createElement('div'); grid.className = 'card-grid';
         const cards = [...section.querySelectorAll('.role-btn')];
         cards.forEach((btn, cardIndex) => {
+          if (btn.dataset.board !== undefined) {
+            const members = JSON.parse(btn.dataset.board);
+            btn.dataset.search = [btn.dataset.name, btn.dataset.role, title.textContent, ...members].join(' ').toLowerCase();
+            grid.appendChild(btn);
+            return;
+          }
           btn.type = 'button'; btn.setAttribute('aria-haspopup', 'dialog');
           const chairs = btn.dataset.chairs ? JSON.parse(btn.dataset.chairs) : null;
           const titleText = btn.dataset.liaison ? btn.dataset.role : btn.dataset.committee || btn.dataset.name || btn.dataset.role || btn.textContent.trim();
           const role = btn.dataset.liaison ? 'Confidential support and supplementary MUN guidance' : chairs ? chairs.map(c => c.role ? `${c.name} (${c.role})` : c.name).join(' · ') || 'Chairs to be announced' : btn.dataset.role || 'Details to be announced';
           const staff = btn.dataset.staff ? JSON.parse(btn.dataset.staff) : null;
-          const staffSearch = staff ? ' Administrative Staff Security Staff Deputy Head of Administrative Staff Deputy Head of Security Staff ' + [...staff.administrative, ...staff.security].join(' ') : '';
-          btn.dataset.search = (titleText + ' ' + role + ' ' + title.textContent + staffSearch).toLowerCase();
+          const advisors = btn.dataset.advisors ? JSON.parse(btn.dataset.advisors) : null;
+          const advisorsSearch = advisors ? ' University of Macedonia ' + advisors.join(' ') : '';
+          const staffSearch = staff ? ' Administrative Personnel Security Personnel Deputy Head of Administrative & Security Personnel ' + [staff.deputy, ...staff.administrative, ...staff.security].join(' ') : '';
+          btn.dataset.search = (titleText + ' ' + role + ' ' + title.textContent + staffSearch + advisorsSearch).toLowerCase();
           btn.replaceChildren();
           const add = (cls, text) => { const el = document.createElement('span'); el.className = cls; el.textContent = text; btn.appendChild(el); };
           add('card-kicker', chairs ? 'COMMITTEE / ' + String(cardIndex + 1).padStart(2, '0') : title.textContent.replace('PyleaMUN ', ''));
           add('card-title', titleText);
-          add('card-subtitle', staff ? 'Administrative Staff · Security Staff' : role);
-          add('card-bottom', btn.dataset.liaison ? 'View Description' : staff ? 'View staff lists' : chairs ? 'Meet the chairs' : 'View profile');
+          add('card-subtitle', staff ? 'Administrative Personnel · Security Personnel' : advisors ? advisors.join(' · ') || 'Advisors to be announced' : role);
+          add('card-bottom', btn.dataset.liaison ? 'View Description' : staff ? 'View personnel lists' : advisors ? 'Meet the advisors' : chairs ? 'Meet the chairs' : 'View profile');
           add('card-arrow', '↗');
           grid.appendChild(btn);
         });
@@ -472,12 +476,39 @@ body{background:#f1ecdf;color:#001f3f}
           roleEl.textContent = btn.dataset.liaison ? 'Role description' : btn.dataset.role || btn.dataset.committee || '';
           infoEl.innerHTML = btn.dataset.info || '';
 
-          if (btn.dataset.staff !== undefined) {
+          if (btn.dataset.advisors !== undefined) {
+            const advisors = JSON.parse(btn.dataset.advisors);
+            const group = document.createElement('section');
+            group.className = 'staff-roster';
+            const heading = document.createElement('h4');
+            heading.textContent = 'Senior Student Advisors';
+            const list = document.createElement('ul');
+            advisors.forEach(name => {
+              const item = document.createElement('li');
+              item.textContent = name;
+              list.appendChild(item);
+            });
+            const note = document.createElement('p');
+            note.className = 'staff-note';
+            note.textContent = 'Additional advisors to be announced.';
+            group.append(heading, list, note);
+            infoEl.appendChild(group);
+          } else if (btn.dataset.staff !== undefined) {
             roleEl.textContent = '';
             const staff = JSON.parse(btn.dataset.staff);
+            if (staff.deputy) {
+              const deputy = document.createElement('p');
+              deputy.className = 'staff-deputy staff-joint-deputy';
+              deputy.append(document.createTextNode(staff.deputy));
+              const designation = document.createElement('span');
+              designation.className = 'staff-designation';
+              designation.textContent = ' (Deputy Head of Administrative & Security Personnel)';
+              deputy.appendChild(designation);
+              infoEl.appendChild(deputy);
+            }
             const categories = [
-              { title: 'Administrative Staff', names: staff.administrative },
-              { title: 'Security Staff', names: staff.security }
+              { title: 'Administrative Personnel', names: staff.administrative },
+              { title: 'Security Personnel', names: staff.security }
             ];
             categories.forEach(({title, names}) => {
               const group = document.createElement('section');
@@ -486,24 +517,16 @@ body{background:#f1ecdf;color:#001f3f}
               heading.textContent = title;
               group.appendChild(heading);
               const list = document.createElement('ul');
-              // The first listed name is always the Deputy; no portraits are used.
-              (names.length ? names : ['To be announced']).forEach((name, index) => {
+              (names.length ? names : ['To be announced']).forEach(name => {
                 const item = document.createElement('li');
                 item.textContent = name;
-                if (index === 0) {
-                  item.className = 'staff-deputy';
-                  if (!names.length) item.classList.add('staff-pending');
-                  const designation = document.createElement('span');
-                  designation.className = 'staff-designation';
-                  designation.textContent = ' (Deputy Head of ' + title + ')';
-                  item.appendChild(designation);
-                }
+                if (!names.length) item.classList.add('staff-pending');
                 list.appendChild(item);
               });
               group.appendChild(list);
               const note = document.createElement('p');
               note.className = 'staff-note';
-              note.textContent = 'Additional staff members to be announced.';
+              note.textContent = 'Additional personnel to be announced.';
               group.appendChild(note);
               infoEl.appendChild(group);
             });
